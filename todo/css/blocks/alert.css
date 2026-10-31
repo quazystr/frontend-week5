@@ -1,29 +1,20 @@
 .alert {
-  padding: var(--space-m) var(--space-l);
+  padding: var(--space-m);
   border-radius: var(--radius-m);
-  margin-bottom: var(--space-l);
-  border-left: var(--space-xs) solid transparent;
-}
-
-.alert__title {
-  margin: 0 0 var(--space-s);
-  font-size: var(--font-size-l);
-  font-weight: bold;
-}
-
-.alert__text {
-  margin: 0;
-  font-size: var(--font-size-s);
+  margin-bottom: var(--space-m);
+  border-left: 4px solid transparent;
 }
 
 .alert--success {
-  color: var(--color-success);
-  border-left-color: var(--color-border-success);
+  background-color: #d1e7dd;
+  color: #0f5132;
+  border-left-color: var(--color-success);
 }
 
 .alert--danger {
-  color: var(--color-danger);
-  border-left-color: var(--color-border-danger);
+  background-color: #f8d7da;
+  color: #842029;
+  border-left-color: var(--color-danger);
 }
 
 .alert[hidden] {

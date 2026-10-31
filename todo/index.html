@@ -1,95 +1,112 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="stylesheet" href="css/main.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Список задач</title>
+    <link rel="stylesheet" href="css/main.css" />
   </head>
   <body>
-    <form class="form" id="task-form" novalidate>
-      <div class="field">
-        <label class="field__label" for="task-title">Новая задача</label>
-        <input
-          class="field__control"
-          id="task-title"
-          name="title"
-          type="text"
-          placeholder="Например: Купить молоко"
-          required
-          maxlength="100"
-          aria-describedby="task-title-hint"
-        />
-        <div id="task-title-hint" class="field__hint"></div>
-      </div>
+    <header class="header">
+      <a href="/" class="header__logo">Todo App</a>
+    </header>
 
-      <div class="field">
-        <label class="field__label" for="task-priority">Приоритет</label>
-        <select class="field__control" id="task-priority" name="priority">
-          <option value="low">Низкий</option>
-          <option value="normal" selected>Обычный</option>
-          <option value="high">Высокий</option>
-        </select>
-      </div>
+    <main class="main-content">
+      <!-- Форма добавления -->
+      <form class="form task-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="task-title">Новая задача</label>
+          <input
+            class="field__control task-form__title"
+            id="task-title"
+            name="title"
+            type="text"
+            placeholder="Например: Купить молоко"
+            required
+            maxlength="100"
+            aria-describedby="task-title-hint"
+          />
+          <div id="task-title-hint" class="field__hint"></div>
+        </div>
 
-      <button class="button button--primary" type="submit" id="submit-btn">
-        Добавить задачу
-      </button>
-    </form>
+        <div class="field">
+          <label class="field__label" for="task-priority">Приоритет</label>
+          <select
+            class="field__control task-form__priority"
+            id="task-priority"
+            name="priority"
+          >
+            <option value="low">Низкий</option>
+            <option value="normal" selected>Обычный</option>
+            <option value="high">Высокий</option>
+          </select>
+        </div>
 
-    <hr
-      style="
-        border: 0;
-        border-top: 1px solid var(--color-border);
-        margin: var(--space-l) 0;
-      "
-    />
-
-    <div class="filters" role="group" aria-label="Фильтры задач">
-      <button
-        class="filters__button filters__button--active"
-        data-filter="all"
-        aria-pressed="true"
-      >
-        Все
-      </button>
-      <button class="filters__button" data-filter="active" aria-pressed="false">
-        Активные
-      </button>
-      <button class="filters__button" data-filter="done" aria-pressed="false">
-        Выполненные
-      </button>
-    </div>
-
-    <div class="filters__actions">
-      <button class="button button--secondary" id="clear-done-btn" disabled>
-        Удалить выполненные
-      </button>
-    </div>
-
-    <div class="counter" id="task-counter">Осталось: 0 из 0</div>
-
-    <div class="empty" id="empty-state" hidden>
-      <p>Список задач пуст. Добавьте первую задачу!</p>
-    </div>
-
-    <ul class="task-list" id="task-list"></ul>
-
-    <template id="task-template">
-      <li class="task">
-        <input
-          class="task__check"
-          type="checkbox"
-          aria-label="Отметить как выполненную"
-        />
-        <h3 class="task__title"></h3>
-        <span class="badge"></span>
-
-        <button class="task__remove" type="button" aria-label="Удалить задачу">
-          x
+        <button class="button button--primary task-form__submit" type="submit">
+          Добавить задачу
         </button>
-      </li>
-    </template>
+      </form>
+
+      <hr class="divider" />
+
+      <!-- Фильтры -->
+      <div class="filters" role="group" aria-label="Фильтры задач">
+        <button
+          class="filters__button filters__button--active"
+          data-filter="all"
+          aria-pressed="true"
+        >
+          Все
+        </button>
+        <button
+          class="filters__button"
+          data-filter="active"
+          aria-pressed="false"
+        >
+          Активные
+        </button>
+        <button class="filters__button" data-filter="done" aria-pressed="false">
+          Выполненные
+        </button>
+      </div>
+
+      <div class="filters__actions">
+        <button class="button button--secondary clear-done-btn" disabled>
+          Удалить выполненные
+        </button>
+      </div>
+
+      <!-- Счетчик -->
+      <div class="counter">Осталось: 0 из 0</div>
+
+      <!-- Пустое состояние -->
+      <div class="empty" hidden>
+        <p>Список задач пуст. Добавьте первую задачу!</p>
+      </div>
+
+      <!-- Список задач -->
+      <ul class="task-list"></ul>
+
+      <!-- Шаблон задачи -->
+      <template class="task-template">
+        <li class="task">
+          <input
+            class="task__check"
+            type="checkbox"
+            aria-label="Отметить как выполненную"
+          />
+          <h3 class="task__title"></h3>
+          <span class="badge"></span>
+          <button
+            class="task__remove"
+            type="button"
+            aria-label="Удалить задачу"
+          >
+            ×
+          </button>
+        </li>
+      </template>
+    </main>
 
     <script src="js/script.js"></script>
   </body>

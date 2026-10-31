@@ -18,7 +18,7 @@ function isEmail(text) {
     return false;
   }
   const trimmedEmail = text.trim();
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  const emailRegex = /^[\p{L}0-9._%+-]+@[\p{L}0-9.-]+\.[\p{L}]{2,}$/u;
   return emailRegex.test(trimmedEmail);
 }
 

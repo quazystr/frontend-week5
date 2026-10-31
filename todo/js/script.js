@@ -138,11 +138,11 @@ function setFieldError(control, message) {
 // ==========================================
 
 // Собираем ВСЕ запросы к DOM здесь, чтобы они были доступны в render()
-const taskList = document.querySelector("#task-list");
-const taskTemplate = document.querySelector("#task-template");
-const emptyState = document.querySelector("#empty-state");
-const taskCounter = document.querySelector("#task-counter");
-const clearDoneBtn = document.querySelector("#clear-done-btn"); // ← Перенесено сюда
+const taskList = document.querySelector(".task-list");
+const taskTemplate = document.querySelector(".task-template");
+const emptyState = document.querySelector(".empty");
+const taskCounter = document.querySelector(".counter");
+const clearDoneBtn = document.querySelector(".clear-done-btn"); // ← Перенесено сюда
 
 function getPriorityLabel(priority) {
   const labels = { low: "Низкий", normal: "Обычный", high: "Высокий" };
@@ -205,7 +205,13 @@ function render() {
 
     const badge = clone.querySelector(".badge");
     badge.textContent = getPriorityLabel(task.priority);
-    badge.className = `badge badge--${task.priority}`;
+
+    // Было:
+    // badge.className = `badge badge--${task.priority}`;
+
+    // Стало:
+    badge.classList.remove("badge--low", "badge--normal", "badge--high");
+    badge.classList.add(`badge--${task.priority}`);
 
     taskList.appendChild(clone);
   }
@@ -215,10 +221,10 @@ function render() {
 // 4. ОБРАБОТЧИКИ СОБЫТИЙ
 // ==========================================
 
-const taskForm = document.querySelector("#task-form");
-const titleInput = document.querySelector("#task-title");
-const prioritySelect = document.querySelector("#task-priority");
-const submitBtn = document.querySelector("#submit-btn");
+const taskForm = document.querySelector(".task-form");
+const titleInput = document.querySelector(".task-form__title");
+const prioritySelect = document.querySelector(".task-form__priority");
+const submitBtn = document.querySelector(".task-form__submit");
 const filtersContainer = document.querySelector(".filters");
 
 taskForm.addEventListener("submit", (event) => {

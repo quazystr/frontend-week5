@@ -1,9 +1,8 @@
 .check {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-s);
   cursor: pointer;
-  margin-right: var(--space-l);
-  user-select: none;
 }
 
 .check__input {
@@ -13,6 +12,6 @@
 }
 
 .check__label {
-  font-size: var(--font-size-m);
-  padding-left: var(--space-s);
+  cursor: pointer;
+  user-select: none;
 }

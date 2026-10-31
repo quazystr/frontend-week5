@@ -1,4 +1,8 @@
 function getGrade(score) {
+  if (score === null || score === undefined) {
+    return "некорректный балл";
+  }
+
   const parsedScore = Number(score);
 
   if (Number.isNaN(parsedScore) || parsedScore < 0 || parsedScore > 100) {

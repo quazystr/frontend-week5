@@ -84,7 +84,7 @@ function findById(products, id) {
 }
 
 function getTotal(products) {
-  const avaliable = (getAvaliableProducts = products);
+  const avaliable = getAvaliableProducts(products);
   return avaliable.reduce((sum, product) => sum + product.price, 0);
 }
 

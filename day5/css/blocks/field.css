@@ -8,9 +8,12 @@
   font-weight: 500;
 }
 
-.field__control:focus {
-  outline: none;
-  border-color: var(--color-primary);
+.field__control {
+  width: 80%;
+  padding: var(--space-s);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  font-size: var(--font-size-m);
 }
 
 .field__hint {
