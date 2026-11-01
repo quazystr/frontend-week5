@@ -11,13 +11,14 @@
       <a href="/" class="header__logo">Todo App</a>
     </header>
 
-    <main class="main-content">
+    <main class="container">
       <!-- Форма добавления -->
-      <form class="form task-form" novalidate>
+      <!-- Форма добавления -->
+      <form class="form" data-form="task-add" novalidate>
         <div class="field">
           <label class="field__label" for="task-title">Новая задача</label>
           <input
-            class="field__control task-form__title"
+            class="field__control"
             id="task-title"
             name="title"
             type="text"
@@ -31,18 +32,14 @@
 
         <div class="field">
           <label class="field__label" for="task-priority">Приоритет</label>
-          <select
-            class="field__control task-form__priority"
-            id="task-priority"
-            name="priority"
-          >
+          <select class="field__control" id="task-priority" name="priority">
             <option value="low">Низкий</option>
             <option value="normal" selected>Обычный</option>
             <option value="high">Высокий</option>
           </select>
         </div>
 
-        <button class="button button--primary task-form__submit" type="submit">
+        <button class="button button--primary" type="submit">
           Добавить задачу
         </button>
       </form>
@@ -71,24 +68,34 @@
       </div>
 
       <div class="filters__actions">
-        <button class="button button--secondary clear-done-btn" disabled>
+        <button
+          class="button button--secondary"
+          data-action="clear-done"
+          disabled
+        >
           Удалить выполненные
         </button>
       </div>
 
       <!-- Счетчик -->
-      <div class="counter">Осталось: 0 из 0</div>
+      <div class="counter" data-counter>Осталось: 0 из 0</div>
+
+      <!-- Уведомление (Alert) -->
+      <div class="alert alert--success" data-alert hidden>
+        <h4 class="alert__title">Успех</h4>
+        <p class="alert__text" data-alert-text></p>
+      </div>
 
       <!-- Пустое состояние -->
-      <div class="empty" hidden>
+      <div class="empty" data-empty hidden>
         <p>Список задач пуст. Добавьте первую задачу!</p>
       </div>
 
       <!-- Список задач -->
-      <ul class="task-list"></ul>
+      <ul class="task-list" data-task-list></ul>
 
-      <!-- Шаблон задачи -->
-      <template class="task-template">
+      <!-- Шаблон задачи (id разрешен для template) -->
+      <template id="task-template">
         <li class="task">
           <input
             class="task__check"

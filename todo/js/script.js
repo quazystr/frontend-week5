@@ -1,3 +1,24 @@
+/**
+ * СТРУКТУРА ЗАДАЧИ:
+ * {
+ *   id: string (уникальный UUID),
+ *   title: string (1-100 символов),
+ *   done: boolean,
+ *   priority: 'low' | 'normal' | 'high',
+ *   createdAt: string (ISO дата)
+ * }
+ *
+ * ФУНКЦИИ:
+ * - isValidTask: валидирует структуру задачи при загрузке.
+ * - loadTasks / saveTasks: работа с localStorage для задач.
+ * - loadFilter / saveFilter: работа с localStorage для фильтра.
+ * - addTask / toggleTask / removeTask / clearDoneTasks: изменяют массив tasks и вызывают saveTasks + render.
+ * - normalizeTitle / validateTitle / setFieldError: логика валидации формы.
+ * - getPriorityLabel: маппинг значений приоритета для UI.
+ * - render: единственный источник обновления DOM на основе массива tasks и currentFilter.
+ * - showAlert: управление блоком alert.
+ */
+
 // ==========================================
 // 1. ДАННЫЕ И ХРАНИЛИЩЕ
 // ==========================================
@@ -78,7 +99,7 @@ function addTask(title, priority) {
   };
 
   tasks.push(newTask);
-  saveTasks(); // ← ЕДИНСТВЕННАЯ ВЕРСИЯ: с сохранением!
+  saveTasks();
   render();
 }
 
@@ -87,21 +108,29 @@ function toggleTask(taskId) {
   if (!task) return;
 
   task.done = !task.done;
-  saveTasks(); // ← ЕДИНСТВЕННАЯ ВЕРСИЯ: с сохранением!
+  saveTasks();
   render();
 }
 
 function removeTask(taskId) {
   tasks = tasks.filter((t) => t.id !== taskId);
-  saveTasks(); // ← ЕДИНСТВЕННАЯ ВЕРСИЯ: с сохранением!
+  saveTasks();
   render();
 }
 
 function clearDoneTasks() {
+  const doneCount = tasks.filter((task) => task.done).length;
+  if (doneCount === 0) return;
+
   tasks = tasks.filter((task) => !task.done);
-  saveTasks(); // ← ЕДИНСТВЕННАЯ ВЕРСИЯ: с сохранением!
+  saveTasks();
   render();
+  showAlert(`Удалено выполненных задач: ${doneCount}`);
 }
+
+// ==========================================
+// 3. ВАЛИДАЦИЯ ФОРМЫ
+// ==========================================
 
 function normalizeTitle(title) {
   return title.trim().toLowerCase();
@@ -134,19 +163,33 @@ function setFieldError(control, message) {
 }
 
 // ==========================================
-// 3. ОТРИСОВКА (РЕНДЕР) И DOM-ЭЛЕМЕНТЫ
+// 4. ОТРИСОВКА (РЕНДЕР)
 // ==========================================
 
-// Собираем ВСЕ запросы к DOM здесь, чтобы они были доступны в render()
-const taskList = document.querySelector(".task-list");
-const taskTemplate = document.querySelector(".task-template");
-const emptyState = document.querySelector(".empty");
-const taskCounter = document.querySelector(".counter");
-const clearDoneBtn = document.querySelector(".clear-done-btn"); // ← Перенесено сюда
+// Поиск элементов по классам или data-атрибутам (id используются только там, где разрешено)
+const taskForm = document.querySelector('[data-form="task-add"]');
+const titleInput = document.querySelector("#task-title"); // Разрешено: связь с label
+const prioritySelect = document.querySelector("#task-priority"); // Разрешено: связь с label
+const taskList = document.querySelector("[data-task-list]");
+const taskTemplate = document.querySelector("#task-template"); // Разрешено: template
+const emptyState = document.querySelector("[data-empty]");
+const taskCounter = document.querySelector("[data-counter]");
+const clearDoneBtn = document.querySelector('[data-action="clear-done"]');
+const filtersContainer = document.querySelector(".filters");
+const alertBox = document.querySelector("[data-alert]");
+const alertText = document.querySelector("[data-alert-text]");
 
 function getPriorityLabel(priority) {
   const labels = { low: "Низкий", normal: "Обычный", high: "Высокий" };
   return labels[priority] || priority;
+}
+
+function showAlert(message) {
+  alertText.textContent = message;
+  alertBox.hidden = false;
+  setTimeout(() => {
+    alertBox.hidden = true;
+  }, 3000);
 }
 
 function render() {
@@ -165,7 +208,6 @@ function render() {
 
   taskCounter.textContent = `Осталось: ${remainingTasks} из ${totalTasks}`;
 
-  // Теперь clearDoneBtn гарантированно существует
   if (clearDoneBtn) {
     clearDoneBtn.disabled = doneTasks === 0;
   }
@@ -205,30 +247,19 @@ function render() {
 
     const badge = clone.querySelector(".badge");
     badge.textContent = getPriorityLabel(task.priority);
-
-    // Было:
-    // badge.className = `badge badge--${task.priority}`;
-
-    // Стало:
-    badge.classList.remove("badge--low", "badge--normal", "badge--high");
-    badge.classList.add(`badge--${task.priority}`);
+    badge.className = `badge badge--${task.priority}`;
 
     taskList.appendChild(clone);
   }
 }
 
 // ==========================================
-// 4. ОБРАБОТЧИКИ СОБЫТИЙ
+// 5. ОБРАБОТЧИКИ СОБЫТИЙ
 // ==========================================
-
-const taskForm = document.querySelector(".task-form");
-const titleInput = document.querySelector(".task-form__title");
-const prioritySelect = document.querySelector(".task-form__priority");
-const submitBtn = document.querySelector(".task-form__submit");
-const filtersContainer = document.querySelector(".filters");
 
 taskForm.addEventListener("submit", (event) => {
   event.preventDefault();
+  const submitBtn = taskForm.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
 
   const title = titleInput.value;
@@ -293,7 +324,7 @@ clearDoneBtn.addEventListener("click", () => {
 });
 
 // ==========================================
-// 5. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
+// 6. ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ
 // ==========================================
 
 tasks = loadTasks();
